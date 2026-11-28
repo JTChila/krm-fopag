@@ -150,165 +150,384 @@
       letter-spacing: 0.05em;
     }
 
-    /* TOPBAR */
+    /* GLOBAL SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* TOPBAR (CLEAN SAAS HEADER) */
     .topbar {
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      padding: 0 20px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
       position: sticky;
       top: 0;
       z-index: 100;
+      backdrop-filter: blur(12px);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #10b981);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1e40af, #059669);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 13px;
       color: #fff;
       letter-spacing: -0.5px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      box-shadow: 0 4px 10px rgba(30, 64, 175, 0.25);
     }
     .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .brand-sub {
-      font-size: 11.5px;
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-card);
       color: var(--text-muted);
+      border: 1px solid var(--border);
+      letter-spacing: 0.04em;
     }
-    .pill-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: none;
+    }
+    @media (min-width: 1200px) {
+      .brand-sub { display: block; }
     }
 
     .top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
+    /* BUTTONS */
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 12.5px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12px;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-main);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.12s ease;
       white-space: nowrap;
       font-family: inherit;
+      line-height: 1;
     }
-    .btn:hover { background: var(--bg-card-hover); border-color: var(--text-muted); }
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--text-muted);
+    }
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
     }
-    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
     .btn-emerald {
-      background: var(--emerald);
-      border-color: var(--emerald);
+      background: #059669;
+      border-color: #059669;
       color: #fff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
     }
-    .btn-emerald:hover { background: var(--emerald-hover); border-color: var(--emerald-hover); }
+    .btn-emerald:hover {
+      background: #047857;
+      border-color: #047857;
+    }
     .btn-purple {
-      background: var(--purple);
-      border-color: var(--purple);
+      background: rgba(139, 92, 246, 0.15);
+      border-color: rgba(139, 92, 246, 0.4);
+      color: #c4b5fd;
+    }
+    [data-theme="light"] .btn-purple {
+      background: #ede9fe;
+      border-color: #c4b5fd;
+      color: #6d28d9;
+    }
+    .btn-purple:hover {
+      background: rgba(139, 92, 246, 0.25);
       color: #fff;
     }
-    .btn-purple:hover { filter: brightness(1.1); }
+    .btn-icon {
+      padding: 6px 8px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+    }
+    .btn-icon:hover {
+      color: var(--text-main);
+    }
     .btn-sm {
       padding: 4px 8px;
       font-size: 11px;
-      border-radius: 6px;
+      border-radius: 5px;
     }
 
-    /* TOGGLE AUTO SOLVE */
+    /* DROPDOWN MENU */
+    .dropdown-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      min-width: 250px;
+      padding: 6px;
+      z-index: 250;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      backdrop-filter: blur(12px);
+    }
+    .dropdown-menu.show {
+      display: flex;
+    }
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.12s;
+      width: 100%;
+      font-family: inherit;
+    }
+    .dropdown-item:hover {
+      background: var(--bg-card-hover);
+    }
+    .dropdown-item .item-icon {
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .dropdown-item .item-text strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .dropdown-item .item-text small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+    .dropdown-item.text-danger:hover {
+      background: rgba(244, 63, 94, 0.1);
+    }
+    .dropdown-item.text-danger strong {
+      color: var(--rose);
+    }
+
+    /* AUTO SOLVE SWITCH */
     .auto-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       color: var(--emerald);
       font-weight: 600;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
       user-select: none;
     }
-    .auto-toggle input { accent-color: var(--emerald); width: 15px; height: 15px; cursor: pointer; }
-
-    /* KPI STRIP */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 10px;
-      padding: 12px 20px;
-      background: var(--bg-body);
+    .auto-toggle input {
+      accent-color: var(--emerald);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
     }
-    .kpi-card {
+
+    /* CALENDAR / DSR STRIP (COMPACT) */
+    .calendar-bar {
+      background: var(--bg-body);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+    .calendar-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cal-mini-icon {
+      font-size: 13px;
+    }
+    .calendar-input-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 11px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      border-radius: 5px;
+      padding: 2px 7px;
     }
-    .kpi-label {
+    .calendar-input-field label {
       font-size: 11px;
       font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .calendar-input-field input {
+      width: 42px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 4px;
+      padding: 2px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    .calendar-input-field input:focus {
+      border-color: var(--primary);
+    }
+    .calendar-preset-select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .calendar-bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cal-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cal-badge-dsr {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+    .cal-badge-days {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* KPI METRIC RIBBON */
+    .kpi-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 20px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .kpi-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 140px;
+      flex: 1;
+    }
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
+    .kpi-badge-scope {
+      font-size: 9.5px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
     .kpi-value {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
+      letter-spacing: -0.02em;
     }
     .kpi-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .kpi-divider {
+      width: 1px;
+      height: 26px;
+      background: var(--border);
+      flex-shrink: 0;
     }
 
-    /* TABS & FILTERS BAR */
+    /* WORKSPACE NAV & UNIFIED CONTROLS */
     .workspace-nav {
       padding: 0 20px;
       display: flex;
@@ -318,142 +537,138 @@
       flex-wrap: wrap;
       border-bottom: 1px solid var(--border);
       background: var(--bg-surface);
+      min-height: 42px;
     }
     .sheet-tabs {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       overflow-x: auto;
-      padding-top: 8px;
+      padding: 4px 0;
     }
     .sheet-tab {
-      padding: 9px 14px;
-      border-radius: 8px 8px 0 0;
-      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
       background: transparent;
-      border: 1px solid transparent;
-      border-bottom: none;
+      border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: all 0.15s;
+      gap: 6px;
+      transition: all 0.12s;
       white-space: nowrap;
+      font-family: inherit;
     }
-    .sheet-tab:hover { color: var(--text-main); background: var(--bg-card); }
+    .sheet-tab:hover {
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
     .sheet-tab.active {
       color: var(--primary);
-      background: var(--bg-body);
-      border-color: var(--border);
-      border-bottom: 2px solid var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid rgba(59, 130, 246, 0.25);
     }
     .tab-count {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      padding: 1px 6px;
-      border-radius: 99px;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
       background: var(--bg-card);
       color: var(--text-secondary);
     }
     .sheet-tab.active .tab-count {
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--primary);
+      color: #fff;
     }
-
-    /* TOOLBAR BELOW TABS */
-    .toolbar {
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-    }
-    .toolbar-left, .toolbar-right {
+    .table-controls-inline {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      padding: 4px 0;
     }
     .search-box {
       position: relative;
-      min-width: 240px;
+      width: 180px;
     }
     .search-box input {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 7px 12px 7px 30px;
+      border-radius: 6px;
+      padding: 5px 10px 5px 28px;
       color: var(--text-main);
-      font-size: 12.5px;
+      font-size: 11.5px;
       outline: none;
+      transition: width 0.2s, border-color 0.15s;
+      font-family: inherit;
     }
-    .search-box input:focus { border-color: var(--primary); }
+    .search-box input:focus {
+      width: 220px;
+      border-color: var(--primary);
+    }
     .search-icon {
       position: absolute;
-      left: 9px;
+      left: 8px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
-      font-size: 13px;
+      pointer-events: none;
     }
     .filter-select {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 7px 10px;
+      border-radius: 6px;
+      padding: 5px 8px;
       color: var(--text-main);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       outline: none;
       cursor: pointer;
+      font-family: inherit;
     }
 
-    /* LEGEND BANNER */
+    /* LEGEND BAR (COMPACT) */
     .legend-bar {
-      padding: 7px 20px;
-      background: var(--bg-card);
+      padding: 4px 20px;
+      background: var(--bg-body);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 11.5px;
-      color: var(--text-secondary);
+      font-size: 10.5px;
+      color: var(--text-muted);
     }
     .legend-items {
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 14px;
     }
     .legend-dot {
       display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      margin-right: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 4px;
       vertical-align: middle;
     }
 
-    /* TABLE CONTAINER */
+    /* TABLE WRAPPER & MAXIMIZED HEIGHT */
     .table-wrap {
       width: 100%;
-      overflow-x: auto;
-      max-height: calc(100vh - 285px);
+      overflow: auto;
+      max-height: calc(100vh - 188px);
       background: var(--bg-surface);
     }
     table.fopag-table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 12px;
+      font-size: 11.5px;
     }
     table.fopag-table thead th {
       position: sticky;
@@ -462,11 +677,11 @@
       background: var(--bg-card);
       color: var(--text-secondary);
       font-weight: 700;
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 8px 7px;
-      border-bottom: 2px solid var(--border);
+      letter-spacing: 0.04em;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border-subtle);
       white-space: nowrap;
       text-align: right;
@@ -476,69 +691,70 @@
       left: 0;
       z-index: 30;
       text-align: center;
-      width: 54px;
-      min-width: 54px;
+      width: 50px;
+      min-width: 50px;
     }
     table.fopag-table thead th.col-sticky-2 {
       position: sticky;
-      left: 54px;
+      left: 50px;
       z-index: 30;
       text-align: left;
-      min-width: 230px;
-      max-width: 260px;
+      min-width: 220px;
+      max-width: 250px;
       border-right: 2px solid var(--border);
     }
 
     /* Header Group Accents */
     th.th-input {
-      background: rgba(59, 130, 246, 0.18) !important;
-      color: #60a5fa !important;
-      border-bottom-color: #3b82f6 !important;
+      background: rgba(59, 130, 246, 0.12) !important;
+      color: #93c5fd !important;
+      border-bottom: 2px solid #3b82f6 !important;
     }
     [data-theme="light"] th.th-input {
-      background: #dbeafe !important;
-      color: #1d4ed8 !important;
+      background: #eff6ff !important;
+      color: #1e40af !important;
     }
     th.th-ficha {
-      background: rgba(16, 185, 129, 0.22) !important;
-      color: #34d399 !important;
-      border-bottom-color: #10b981 !important;
+      background: rgba(16, 185, 129, 0.15) !important;
+      color: #6ee7b7 !important;
+      border-bottom: 2px solid #10b981 !important;
     }
     [data-theme="light"] th.th-ficha {
-      background: #d1fae5 !important;
-      color: #047857 !important;
+      background: #ecfdf5 !important;
+      color: #065f46 !important;
     }
     th.th-solver {
-      background: rgba(139, 92, 246, 0.18) !important;
-      color: #c4b5fd !important;
-      border-bottom-color: #8b5cf6 !important;
+      background: rgba(139, 92, 246, 0.12) !important;
+      color: #d8b4fe !important;
+      border-bottom: 2px solid #8b5cf6 !important;
     }
     [data-theme="light"] th.th-solver {
-      background: #ede9fe !important;
-      color: #6d28d9 !important;
+      background: #f5f3ff !important;
+      color: #5b21b6 !important;
     }
     th.th-desc {
-      background: rgba(245, 158, 11, 0.16) !important;
-      color: #fbbf24 !important;
-      border-bottom-color: #f59e0b !important;
+      background: rgba(245, 158, 11, 0.1) !important;
+      color: #fcd34d !important;
+      border-bottom: 2px solid #f59e0b !important;
     }
     [data-theme="light"] th.th-desc {
-      background: #fef3c7 !important;
-      color: #b45309 !important;
+      background: #fffbeb !important;
+      color: #92400e !important;
     }
 
     table.fopag-table tbody tr {
       transition: background 0.1s;
     }
     table.fopag-table tbody tr:hover td {
-      background: var(--bg-card-hover);
+      background: var(--bg-card-hover) !important;
     }
     table.fopag-table tbody td {
-      padding: 4px 6px;
+      padding: 3px 5px;
       border-bottom: 1px solid var(--border-subtle);
       border-right: 1px solid var(--border-subtle);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
       text-align: right;
       white-space: nowrap;
       background: var(--bg-surface);
@@ -554,21 +770,21 @@
     }
     table.fopag-table tbody td.col-sticky-2 {
       position: sticky;
-      left: 54px;
+      left: 50px;
       z-index: 10;
       text-align: left;
       font-family: 'Inter', sans-serif;
       font-weight: 600;
-      font-size: 12px;
+      font-size: 11.5px;
       border-right: 2px solid var(--border);
       background: var(--bg-surface);
-      min-width: 230px;
-      max-width: 260px;
+      min-width: 220px;
+      max-width: 250px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Editable Cell Input */
+    /* SPREADSHEET CELL INPUTS */
     .cell-input-wrap {
       display: flex;
       align-items: center;
@@ -576,84 +792,138 @@
       gap: 3px;
     }
     .cell-input {
-      width: 82px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 4px 6px;
+      width: 78px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 3px 5px;
       color: var(--text-main);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       text-align: right;
       outline: none;
-      transition: border-color 0.12s, box-shadow 0.12s;
+      transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+    }
+    .cell-input:hover {
+      border-color: var(--border);
+      background: var(--bg-card);
     }
     .cell-input:focus {
-      border-color: var(--primary);
       background: var(--bg-input-focus);
+      border-color: var(--primary);
       box-shadow: 0 0 0 2px var(--primary-soft);
     }
     .cell-input.input-ficha {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(16, 185, 129, 0.07);
       color: var(--emerald);
       font-weight: 700;
-      width: 88px;
+    }
+    .cell-input.input-ficha:hover, .cell-input.input-ficha:focus {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
     }
     .cell-input.input-solver {
-      width: 58px;
-      border-color: rgba(139, 92, 246, 0.45);
-      background: rgba(139, 92, 246, 0.07);
       color: #c4b5fd;
+      width: 54px;
     }
     [data-theme="light"] .cell-input.input-solver {
-      color: #5b21b6;
+      color: #6d28d9;
+    }
+    .cell-input.input-desc {
+      color: #fbbf24;
+      width: 72px;
+    }
+    [data-theme="light"] .cell-input.input-desc {
+      color: #b45309;
     }
     .cell-input.input-small {
       width: 44px;
       text-align: center;
     }
-    .cell-input.input-desc {
-      width: 74px;
-      border-color: rgba(245, 158, 11, 0.35);
-    }
 
-    /* Mini Proportional Button */
     .btn-prop {
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid rgba(59, 130, 246, 0.3);
-      border-radius: 4px;
-      padding: 2px 4px;
-      font-size: 10px;
+      border-radius: 3px;
+      padding: 1px 4px;
+      font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
       font-family: 'Inter', sans-serif;
     }
-    .btn-prop:hover { background: var(--primary); color: #fff; }
+    .btn-prop:hover {
+      background: var(--primary);
+      color: #fff;
+    }
 
-    /* Badges for W (Ajuste) */
+    /* BADGES FOR W (AJUSTE) */
     .badge-w {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 7px;
-      border-radius: 6px;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 4px;
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 11px;
     }
     .badge-w.zero {
-      background: var(--emerald-soft);
+      background: rgba(16, 185, 129, 0.12);
       color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.25);
     }
     .badge-w.warn {
-      background: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.12);
       color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.25);
     }
     .badge-w.err {
-      background: var(--rose-soft);
+      background: rgba(244, 63, 94, 0.12);
       color: var(--rose);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+    }
+
+    /* ROW ACTIONS MICRO-BUTTONS */
+    .row-actions-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-row-action {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 10px;
+      transition: all 0.12s;
+      padding: 0;
+    }
+    .btn-row-action:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+    .btn-row-action.solve:hover {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: var(--purple);
+    }
+    .btn-row-action.lock:hover {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+    .btn-row-action.view:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
     }
 
     /* TOTAIS FOOTER ROW */
@@ -664,8 +934,8 @@
       background: var(--bg-card);
       font-family: 'JetBrains Mono', monospace;
       font-weight: 800;
-      font-size: 12px;
-      padding: 9px 6px;
+      font-size: 11.5px;
+      padding: 7px 5px;
       border-top: 2px solid var(--primary);
       border-right: 1px solid var(--border-subtle);
       text-align: right;
@@ -681,8 +951,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(3px);
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -693,23 +963,23 @@
     .modal-box {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
-      box-shadow: var(--shadow);
+      padding: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .modal-title { font-size: 16px; font-weight: 800; }
+    .modal-title { font-size: 15px; font-weight: 800; }
 
     /* TOAST */
     #toastContainer {
@@ -719,24 +989,24 @@
       z-index: 5000;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .toast {
       background: #1e293b;
       color: #f8fafc;
-      border-left: 4px solid var(--emerald);
-      padding: 12px 16px;
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-      font-size: 12.5px;
+      border-left: 3px solid var(--emerald);
+      padding: 10px 14px;
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      font-size: 12px;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 10px;
-      animation: slideIn 0.2s ease;
+      gap: 8px;
+      animation: slideIn 0.15s ease;
     }
     @keyframes slideIn {
-      from { transform: translateY(15px); opacity: 0; }
+      from { transform: translateY(10px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
 
@@ -749,18 +1019,18 @@
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
     .summary-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 10px;
+      padding: 16px;
     }
     .summary-card h3 {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -768,50 +1038,55 @@
     .stat-row {
       display: flex;
       justify-content: space-between;
-      padding: 6px 0;
+      padding: 5px 0;
       border-bottom: 1px dashed var(--border-subtle);
-      font-size: 12.5px;
+      font-size: 12px;
     }
     .stat-row span:last-child {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
     }
 
-    /* STEP-BY-STEP GUIDE STRIP */
+    /* STEP-BY-STEP GUIDE STRIP (COLLAPSIBLE DRAWER) */
     .guide-banner {
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.12), rgba(16, 185, 129, 0.12));
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.08), rgba(16, 185, 129, 0.08));
       border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
+      padding: 8px 20px;
+      animation: slideDown 0.2s ease;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .guide-banner-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 8px;
     }
     .guide-steps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
     }
     .guide-step-box {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 12px;
+      border-radius: 8px;
+      padding: 8px 10px;
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
     }
     .step-num {
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--primary);
       color: #fff;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -819,44 +1094,44 @@
       margin-top: 1px;
     }
     .guide-step-box h4 {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       margin-bottom: 2px;
       color: var(--text-main);
     }
     .guide-step-box p {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       line-height: 1.35;
     }
     .guide-card-full {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 16px;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
     }
     .guide-card-full h3 {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: var(--primary);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .guide-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .guide-list li {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
       padding-left: 14px;
       position: relative;
-      line-height: 1.5;
+      line-height: 1.45;
     }
     .guide-list li::before {
       content: "•";
@@ -864,123 +1139,6 @@
       left: 0;
       color: var(--emerald);
       font-weight: 800;
-    }
-
-    /* BARRA DE CALENDARIO E DSR */
-    .calendar-bar {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .calendar-bar-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .calendar-icon-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .calendar-bar-info strong {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: block;
-    }
-    .calendar-bar-info span {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-    .calendar-bar-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .calendar-input-field {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 10px;
-    }
-    .calendar-input-field label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-    .calendar-input-field input {
-      width: 48px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      border-radius: 6px;
-      padding: 4px 6px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .calendar-input-field input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px var(--primary-soft);
-    }
-    .calendar-preset-select {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-    .calendar-preset-select:focus {
-      border-color: var(--primary);
-    }
-    .calendar-badge-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .cal-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .cal-badge-dsr {
-      background: var(--purple-soft);
-      color: var(--purple);
-      border: 1px solid rgba(139, 92, 246, 0.3);
-    }
-    .cal-badge-days {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.3);
     }
   </style>
 </head>
@@ -1011,220 +1169,255 @@
       <div class="brand-badge">KRM</div>
       <div>
         <div class="brand-title">
-          KRM Transportes — Automação FOPAG
-          <span class="pill-tag">TABELAS 2026 ATIVAS</span>
+          KRM Transportes <span style="font-size:11.5px; font-weight:500; color:var(--text-muted);">— Automação FOPAG</span>
+          <span class="brand-tag">2026</span>
         </div>
-        <div class="brand-sub">Motor de Engenharia Reversa: preencha apenas Ficha, Adiantamento e Descontos — o sistema calcula Diárias e Horas sozinho.</div>
+        <div class="brand-sub">Motor Reverso: Preencha Ficha, Adt e Descontos — Diárias e Horas calculam sozinhas.</div>
       </div>
     </div>
 
     <div class="top-actions">
-      <label class="auto-toggle" title="Quando ativado, ao alterar o Salário Ficha (Y), Adiantamento (Z) ou Descontos, o sistema calcula as Diárias e Horas automaticamente para cravar o Ajuste W em R$ 0,00!">
+      <label class="auto-toggle" title="Quando ativado, recalcula Diárias e Horas em tempo real ao editar Ficha, Adiantamento ou Descontos">
         <input type="checkbox" id="chkAutoSolve" checked onchange="toggleAutoSolve(this.checked)" />
-        ⚡ Auto-Completar Horas ao Digitar
+        <span>Auto-Ajuste</span>
       </label>
 
-      <button class="btn btn-purple" onclick="solveCurrentSheet()" title="Calcula automaticamente Diárias e Horas de todos os motoristas desta aba para zerar a coluna AJUSTE (W)">
-        🎯 Auto-Zerar Aba Atual
+      <button class="btn btn-purple" onclick="solveCurrentSheet()" title="Zerar coluna AJUSTE (W) de todos os motoristas desta aba">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Auto-Zerar Aba</span>
       </button>
 
-      <button class="btn btn-primary" onclick="solveAllSheets()" title="Executa o Motor de Engenharia Reversa nos 133 motoristas de todas as 6 abas de uma só vez">
-        🚀 Auto-Zerar Todos (133)
+      <button class="btn btn-emerald" onclick="exportReadyXlsx()" title="Baixar planilha Excel oficial da KRM com formatação, fórmulas e totais">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Baixar Excel (.xlsx)</span>
       </button>
 
-      <button class="btn btn-emerald" onclick="exportReadyXlsx()" title="Baixa a planilha Excel (.xlsx) completa com todas as cores, bordas e fórmulas originais da KRM prontas!">
-        📥 Baixar Excel Pronto (.xlsx)
+      <!-- MENU MAIS OPÇÕES -->
+      <div class="dropdown-wrap" id="moreActionsDropdownWrap">
+        <button class="btn" onclick="toggleMoreActionsDropdown(event)" title="Mais ações e ferramentas operacionais">
+          <span>••• Mais Opções</span>
+        </button>
+        <div class="dropdown-menu" id="moreActionsDropdownMenu">
+          <button class="dropdown-item" onclick="solveAllSheets(); closeMoreActionsDropdown();" title="Executar auto-zeramento nos 133 motoristas de todas as 6 abas">
+            <span class="item-icon">🚀</span>
+            <span class="item-text"><strong>Auto-Zerar Todas as Abas</strong><small>Calcula os 133 motoristas de uma só vez</small></span>
+          </button>
+          <button class="dropdown-item" onclick="openNewDriverModal(); closeMoreActionsDropdown();">
+            <span class="item-icon">➕</span>
+            <span class="item-text"><strong>Novo Motorista</strong><small>Cadastrar motorista na aba atual</small></span>
+          </button>
+          <label class="dropdown-item" style="margin:0; cursor:pointer;">
+            <span class="item-icon">📂</span>
+            <span class="item-text"><strong>Abrir Outro Excel (.xlsx)</strong><small>Substituir dados por arquivo do PC</small></span>
+            <input type="file" accept=".xlsx" style="display:none" onchange="handleFileUpload(event); closeMoreActionsDropdown();" />
+          </label>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" onclick="switchTab('summary'); closeMoreActionsDropdown();">
+            <span class="item-icon">📊</span>
+            <span class="item-text"><strong>Resumo Consolidado</strong><small>Visão executiva KRM, JR e Kipper</small></span>
+          </button>
+          <button class="dropdown-item" onclick="switchTab('params'); closeMoreActionsDropdown();">
+            <span class="item-icon">⚙️</span>
+            <span class="item-text"><strong>Tabelas Oficiais 2026</strong><small>INSS, IRRF e parâmetros operacionais</small></span>
+          </button>
+          <button class="dropdown-item" onclick="switchTab('guide'); closeMoreActionsDropdown();">
+            <span class="item-icon">📖</span>
+            <span class="item-text"><strong>Manual Passo a Passo</strong><small>Guia completo de fechamento da folha</small></span>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item text-danger" onclick="resetToOriginal(); closeMoreActionsDropdown();">
+            <span class="item-icon">🔄</span>
+            <span class="item-text"><strong>Restaurar Dados Originais</strong><small>Descartar edições locais da sessão</small></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BOTÃO TOGGLE AJUDA RÁPIDA -->
+      <button class="btn btn-icon" onclick="toggleQuickBanner()" id="btnToggleHelp" title="Mostrar/Ocultar Guia Rápido de 4 Passos">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </button>
 
-      <label class="btn" title="Carregar outra planilha Excel (.xlsx) do computador">
-        📂 Abrir .xlsx
-        <input type="file" accept=".xlsx" style="display:none" onchange="handleFileUpload(event)" />
-      </label>
-
-      <button class="btn" onclick="openNewDriverModal()" title="Cadastrar novo motorista na aba atual">
-        ➕ Motorista
-      </button>
-
-      <button class="btn" onclick="switchTab('guide')" style="border-color:var(--primary); color:var(--primary)" title="Abrir o manual completo passo a passo de como usar o sistema">
-        📖 Guia Passo a Passo
-      </button>
-
-      <button class="btn" onclick="resetToOriginal()" title="Desfazer alterações e voltar aos valores originais da planilha">
-        🔄 Restaurar
-      </button>
-
-      <button class="btn" onclick="toggleTheme()" id="btnTheme" title="Alternar Tema Claro / Escuro">
+      <!-- TEMA CLARO / ESCURO -->
+      <button class="btn btn-icon" onclick="toggleTheme()" id="btnTheme" title="Alternar Tema Claro / Escuro">
         ☀️
       </button>
     </div>
   </header>
 
-  <!-- FAIXA RÁPIDA DE PASSO A PASSO (INTUITIVO PARA A NATANI) -->
-  <section class="guide-banner" id="quickGuideBanner">
+  <!-- GUIA RÁPIDO RECOLHÍVEL (OCULTO POR PADRÃO PARA DESOBSTRUIR A TELA) -->
+  <section class="guide-banner" id="quickGuideBanner" style="display:none;">
     <div class="guide-banner-top">
-      <div style="font-weight:800; font-size:12.5px; display:flex; align-items:center; gap:8px;">
+      <div style="font-weight:700; font-size:12px; display:flex; align-items:center; gap:8px;">
         <span>👋 Como fechar a folha em 4 passos simples:</span>
-        <span style="font-weight:500; font-size:11.5px; color:var(--text-muted)">(Você não precisa mais chutar horas nem diárias no Excel!)</span>
+        <span style="font-weight:400; font-size:11px; color:var(--text-muted);">(Você digita os valores reais e o motor equilibra diárias e horas para cravar o Ajuste em R$ 0,00)</span>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-sm btn-primary" onclick="switchTab('guide')">📖 Ver Manual Detalhado</button>
-        <button class="btn btn-sm" onclick="toggleQuickBanner()">✕ Ocultar Dica</button>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-sm btn-primary" onclick="switchTab('guide')">Ver Manual Detalhado</button>
+        <button class="btn btn-sm" onclick="toggleQuickBanner()">✕ Fechar Dica</button>
       </div>
     </div>
     <div class="guide-steps-grid">
       <div class="guide-step-box">
         <div class="step-num">1</div>
         <div>
-          <h4>Escolha a Aba da Empresa</h4>
-          <p>Clique na aba desejada (<b>KRM Mensal</b>, <b>KRM Comissão</b>, <b>JR</b> ou <b>Kipper</b>). Ou clique em <b>📂 Abrir .xlsx</b> se quiser carregar uma planilha nova do seu PC.</p>
+          <h4>1. Escolha a Empresa</h4>
+          <p>Clique na aba desejada (<b>KRM Mensal</b>, <b>Comissão</b>, <b>JR</b> ou <b>Kipper</b>).</p>
         </div>
       </div>
       <div class="guide-step-box">
         <div class="step-num" style="background:var(--emerald)">2</div>
         <div>
-          <h4>Digite só Ficha, Adt e Descontos</h4>
-          <p>Preencha apenas <b style="color:var(--emerald)">Sal. Ficha (Y)</b>, <b style="color:#60a5fa">Adt Quinz (Z)</b> e <b style="color:#fbbf24">Descontos (AL..AO)</b>. Aperte <b>Enter</b> para descer para o próximo motorista!</p>
+          <h4>2. Ficha & Descontos</h4>
+          <p>Preencha apenas <b>Sal. Ficha (Y)</b>, <b>Adt (Z)</b> e <b>Descontos</b>. Enter desce para a próxima linha!</p>
         </div>
       </div>
       <div class="guide-step-box">
         <div class="step-num" style="background:var(--purple)">3</div>
         <div>
-          <h4>O Robô Calcula Diárias e Horas</h4>
-          <p>As colunas roxas (<b>Diárias, Art. 66, Noturna, HE 50%/100%</b>) são preenchidas sozinhas para cravar o <b>AJUSTE (W) em R$ 0,00</b>.</p>
+          <h4>3. Robô Faz a Conta</h4>
+          <p>Diárias e Horas são calculadas sozinhas para cravar o <b>Ajuste em R$ 0,00</b>.</p>
         </div>
       </div>
       <div class="guide-step-box">
         <div class="step-num" style="background:#059669">4</div>
         <div>
-          <h4>Baixe o Excel Pronto (.xlsx)</h4>
-          <p>Terminou? Clique no botão verde <b>📥 Baixar Excel Pronto (.xlsx)</b> lá no topo. Ele baixa a planilha original da KRM toda preenchida e formatada!</p>
+          <h4>4. Baixe o Excel</h4>
+          <p>Clique em <b>Baixar Excel (.xlsx)</b> para gerar a planilha oficial formatada e pronta!</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BARRA DE CONFIGURAÇÃO DE DIAS ÚTEIS E FERIADOS (CÁLCULO DSR) -->
+  <!-- BARRA DE CALENDÁRIO / DSR (LINHA ÚNICA COMPACTA 36PX) -->
   <section class="calendar-bar">
     <div class="calendar-bar-info">
-      <div class="calendar-icon-box">📅</div>
-      <div>
-        <strong>Calendário do Mês & Feriados (Cálculo DSR)</strong>
-        <span>Ajuste os dias úteis e feriados — o DSR e as horas recalculam sozinhos em todas as abas!</span>
-      </div>
-    </div>
+      <span class="cal-mini-icon">📅</span>
+      <span style="font-weight:700; color:var(--text-secondary);">Calendário / DSR:</span>
 
-    <div class="calendar-bar-controls">
       <div class="calendar-input-field" title="Quantidade de dias úteis no mês de cálculo (célula D31 da aba 'Base Calculos')">
-        <label for="inputDiasUteis">Dias Úteis ($D$31):</label>
+        <label for="inputDiasUteis">Úteis ($D$31):</label>
         <input type="number" id="inputDiasUteis" min="1" max="31" step="1" value="25" onchange="onCalendarInputChange()" oninput="onCalendarInputDebounced()" />
       </div>
 
       <div class="calendar-input-field" title="Quantidade de domingos e feriados no mês de cálculo (célula C31 da aba 'Base Calculos')">
-        <label for="inputDomFeriados">Dom / Feriados ($C$31):</label>
+        <label for="inputDomFeriados">Dom/Fer ($C$31):</label>
         <input type="number" id="inputDomFeriados" min="0" max="15" step="1" value="5" onchange="onCalendarInputChange()" oninput="onCalendarInputDebounced()" />
       </div>
 
       <select id="selectCalendarPreset" class="calendar-preset-select" onchange="applyCalendarPreset(this.value)" title="Atalhos rápidos para meses de 30, 31 ou 28 dias com ou sem feriados">
-        <option value="">⚡ Atalhos Rápidos do Mês...</option>
-        <option value="25-5">Padrão 30 dias (25 úteis / 5 domingos)</option>
+        <option value="">Atalhos do Mês...</option>
+        <option value="25-5">Padrão 30d (25 úteis / 5 dom)</option>
         <option value="24-6">Mês 30d c/ 1 Feriado (24 úteis / 6 dom/fer)</option>
         <option value="23-7">Mês 30d c/ 2 Feriados (23 úteis / 7 dom/fer)</option>
-        <option value="26-5">Mês 31 dias normal (26 úteis / 5 domingos)</option>
+        <option value="26-5">Mês 31d normal (26 úteis / 5 dom)</option>
         <option value="25-6">Mês 31d c/ 1 Feriado (25 úteis / 6 dom/fer)</option>
         <option value="24-7">Mês 31d c/ 2 Feriados (24 úteis / 7 dom/fer)</option>
-        <option value="24-4">Fevereiro 28 dias normal (24 úteis / 4 domingos)</option>
-        <option value="23-5">Fevereiro c/ Carnaval/Feriado (23 úteis / 5 dom/fer)</option>
+        <option value="24-4">Fev 28d normal (24 úteis / 4 dom)</option>
+        <option value="23-5">Fev c/ Carnaval/Feriado (23 úteis / 5 dom/fer)</option>
         <option value="custom" disabled>⚙️ Personalizado</option>
       </select>
+    </div>
 
-      <div class="calendar-badge-group">
-        <span class="cal-badge cal-badge-dsr" id="badgeDsrFactor" title="Fração oficial do DSR: Domingos e Feriados ÷ Dias Úteis">
-          📊 Fator DSR: 20,00% (5 ÷ 25)
-        </span>
-        <span class="cal-badge cal-badge-days" id="badgeMonthDays" title="Total de dias do mês considerado nos cálculos">
-          🗓️ Total: 30 dias
-        </span>
-      </div>
+    <div class="calendar-bar-controls">
+      <span class="cal-badge cal-badge-dsr" id="badgeDsrFactor" title="Fração oficial do DSR: Domingos e Feriados ÷ Dias Úteis">
+        DSR: 20,00% (5÷25)
+      </span>
+      <span class="cal-badge cal-badge-days" id="badgeMonthDays" title="Total de dias do mês considerado nos cálculos">
+        Total: 30 dias
+      </span>
     </div>
   </section>
 
-  <!-- KPI STRIP -->
+  <!-- KPI METRICS RIBBON (COMPACTO COM LINHAS DIVISÓRIAS) -->
   <section class="kpi-strip">
-    <div class="kpi-card">
-      <div class="kpi-label"><span>Motoristas na Aba</span> <span id="kpiSheetBadge" style="color:var(--primary)">KRM MENSAL</span></div>
+    <div class="kpi-item">
+      <div class="kpi-label">
+        <span>Motoristas</span>
+        <span id="kpiSheetBadge" class="kpi-badge-scope">KRM MENSAL</span>
+      </div>
       <div class="kpi-value" id="kpiDriversCount">0</div>
-      <div class="kpi-sub" id="kpiSolvedCount">0 com Ajuste R$ 0,00 cravado</div>
+      <div class="kpi-sub" id="kpiSolvedCount">0 cravados R$ 0,00</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>Total Salário Bruto (U)</span> <span>📈</span></div>
+
+    <div class="kpi-divider"></div>
+
+    <div class="kpi-item">
+      <div class="kpi-label"><span>Bruto Total (U)</span></div>
       <div class="kpi-value" id="kpiTotalBruto">R$ 0,00</div>
       <div class="kpi-sub" id="kpiTotalDiarias">Diárias (G): R$ 0,00</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>Total Vale / Sal. Ficha (Y)</span> <span style="color:var(--emerald)">🎯 META</span></div>
-      <div class="kpi-value" id="kpiTotalFicha" style="color:var(--emerald)">R$ 0,00</div>
-      <div class="kpi-sub" id="kpiTotalLiquido">Total Líquido (AQ): R$ 0,00</div>
+
+    <div class="kpi-divider"></div>
+
+    <div class="kpi-item">
+      <div class="kpi-label">
+        <span>Meta Ficha (Y)</span>
+        <span style="color:var(--emerald); font-weight:800;">META</span>
+      </div>
+      <div class="kpi-value" id="kpiTotalFicha" style="color:var(--emerald);">R$ 0,00</div>
+      <div class="kpi-sub" id="kpiTotalLiquido">Líquido (AQ): R$ 0,00</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>Adiant. Quinzenal (Z)</span> <span>💸</span></div>
+
+    <div class="kpi-divider"></div>
+
+    <div class="kpi-item">
+      <div class="kpi-label"><span>Adt. Quinz. (Z)</span></div>
       <div class="kpi-value" id="kpiTotalAdt">R$ 0,00</div>
-      <div class="kpi-sub" id="kpiTotalOutrosDesc">Convênios/CEF (AL:AO): R$ 0,00</div>
+      <div class="kpi-sub" id="kpiTotalOutrosDesc">Desc (AL:AO): R$ 0,00</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>INSS (AB) + IRRF 2026 (AK)</span> <span>🏛️</span></div>
+
+    <div class="kpi-divider"></div>
+
+    <div class="kpi-item">
+      <div class="kpi-label"><span>INSS + IRRF 2026</span></div>
       <div class="kpi-value" id="kpiTotalImpostos">R$ 0,00</div>
-      <div class="kpi-sub" id="kpiImpostosSplit">INSS: R$ 0,00 | IRRF: R$ 0,00</div>
+      <div class="kpi-sub" id="kpiImpostosSplit">INSS: R$ 0 | IRRF: R$ 0</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>Diferença / Ajuste Total (W)</span> <span>⚖️</span></div>
+
+    <div class="kpi-divider"></div>
+
+    <div class="kpi-item">
+      <div class="kpi-label"><span>Ajuste Total (W)</span></div>
       <div class="kpi-value" id="kpiTotalAjuste">R$ 0,00</div>
-      <div class="kpi-sub" id="kpiAjusteStatus">Meta: R$ 0,00 em todas as linhas</div>
+      <div class="kpi-sub" id="kpiAjusteStatus">Meta: R$ 0,00</div>
     </div>
   </section>
 
-  <!-- ABAS DA PLANILHA -->
+  <!-- ABAS E CONTROLES INTEGRADOS NA MESMA LINHA -->
   <nav class="workspace-nav">
     <div class="sheet-tabs" id="sheetTabsContainer"></div>
+
+    <div class="table-controls-inline" id="tableControlsInline">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar motorista..." oninput="renderTable()" />
+      </div>
+
+      <select id="filterMode" class="filter-select" onchange="renderTable()">
+        <option value="all">📋 Todos os Motoristas</option>
+        <option value="unsolved">⚠️ Com Ajuste (|W| > R$ 0,02)</option>
+        <option value="zero_ficha">⭕ Sem Ficha (Y = 0)</option>
+        <option value="has_irrf">🏛️ Com Retenção IRRF</option>
+        <option value="base_gt_ficha">🚨 Alerta: Base > Ficha</option>
+      </select>
+
+      <select id="viewColumnsMode" class="filter-select" onchange="renderTable()">
+        <option value="compact">✨ Visão Direta Natani</option>
+        <option value="full">📊 Planilha Completa (43 Col)</option>
+      </select>
+    </div>
   </nav>
 
   <!-- VISÃO DE PLANILHA OPERACIONAL -->
   <main id="sheetView">
-    <div class="toolbar">
-      <div class="toolbar-left">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Buscar motorista por nome ou código..." oninput="renderTable()" />
-        </div>
-
-        <select id="filterMode" class="filter-select" onchange="renderTable()">
-          <option value="all">📋 Mostrar Todos os Motoristas</option>
-          <option value="unsolved">⚠️ Com Ajuste Pendente (|W| > R$ 0,02)</option>
-          <option value="zero_ficha">⭕ Sem Salário Ficha (Y = 0)</option>
-          <option value="has_irrf">🏛️ Com Retenção de IRRF 2026 (AK > 0)</option>
-          <option value="base_gt_ficha">🚨 Alerta: Base Líquida Maior que Ficha</option>
-        </select>
-
-        <select id="viewColumnsMode" class="filter-select" onchange="renderTable()">
-          <option value="compact">✨ Visão Direta Natani (Foco Inputs + Horas + Ajuste)</option>
-          <option value="full">📊 Visão Planilha Completa (Todas as 43 Colunas R$)</option>
-        </select>
-      </div>
-
-      <div class="toolbar-right">
-        <span style="font-size:11.5px; color:var(--text-muted)">
-          💡 Dica: clique em <b>📅 /30</b> ao lado do Salário para calcular dias proporcionais (férias/admissão/afastamento).
-        </span>
-      </div>
-    </div>
-
     <div class="legend-bar">
       <div class="legend-items">
-        <span><i class="legend-dot" style="background:#3b82f6"></i><b>Azul:</b> Base / Comissão / Adiantamento (Você digita)</span>
-        <span><i class="legend-dot" style="background:#10b981"></i><b>Verde:</b> Salário Ficha / Vale Ficha (Sua Meta Líquida)</span>
-        <span><i class="legend-dot" style="background:#f59e0b"></i><b>Amarelo:</b> Descontos (Farmácia, Plano, Vale, Empréstimo CEF)</span>
-        <span><i class="legend-dot" style="background:#8b5cf6"></i><b>Roxo:</b> Diárias e Horas (Calculadas sozinhas pelo Robô!)</span>
+        <span><i class="legend-dot" style="background:#3b82f6"></i><b>Azul:</b> Input (Base / Adt)</span>
+        <span><i class="legend-dot" style="background:#10b981"></i><b>Verde:</b> Meta Ficha (Y)</span>
+        <span><i class="legend-dot" style="background:#f59e0b"></i><b>Amarelo:</b> Descontos (AL:AO)</span>
+        <span><i class="legend-dot" style="background:#8b5cf6"></i><b>Roxo:</b> Diárias & Horas Auto (W=0)</span>
       </div>
-      <div id="saveStatusIndicator" style="font-weight:600; color:var(--emerald)">✓ Salvo automaticamente no navegador</div>
+      <div id="saveStatusIndicator" style="font-weight:600; color:var(--emerald)">✓ Sincronizado</div>
     </div>
 
     <div class="table-wrap">
@@ -1931,10 +2124,32 @@
       container.innerHTML = html;
     }
 
+    function toggleMoreActionsDropdown(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('moreActionsDropdownMenu');
+      if (menu) menu.classList.toggle('show');
+    }
+
+    function closeMoreActionsDropdown() {
+      const menu = document.getElementById('moreActionsDropdownMenu');
+      if (menu) menu.classList.remove('show');
+    }
+
+    window.addEventListener('click', function(e) {
+      const wrap = document.getElementById('moreActionsDropdownWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        closeMoreActionsDropdown();
+      }
+    });
+
     function toggleQuickBanner() {
       const el = document.getElementById('quickGuideBanner');
       if (!el) return;
-      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+      const isHidden = el.style.display === 'none';
+      el.style.display = isHidden ? 'block' : 'none';
+      try {
+        localStorage.setItem('krm_guide_banner_closed', isHidden ? '0' : '1');
+      } catch (e) {}
     }
 
     function switchTab(tabId) {
@@ -1946,22 +2161,28 @@
       const paramsView = document.getElementById('paramsView');
       const guideView = document.getElementById('guideView');
 
+      const tableControls = document.getElementById('tableControlsInline');
+
       sheetView.style.display = 'none';
       summaryView.classList.remove('active');
       paramsView.classList.remove('active');
       if (guideView) guideView.classList.remove('active');
 
       if (tabId === 'summary') {
+        if (tableControls) tableControls.style.display = 'none';
         summaryView.classList.add('active');
         renderSummaryView();
         updateKpiStrip(null);
       } else if (tabId === 'params') {
+        if (tableControls) tableControls.style.display = 'none';
         paramsView.classList.add('active');
         updateKpiStrip(null);
       } else if (tabId === 'guide') {
+        if (tableControls) tableControls.style.display = 'none';
         if (guideView) guideView.classList.add('active');
         updateKpiStrip(null);
       } else {
+        if (tableControls) tableControls.style.display = 'flex';
         sheetView.style.display = 'block';
         renderTable();
       }
@@ -2210,9 +2431,11 @@
               <td id="cell_${sheet.id}_${d.row}_AQ" style="font-weight:700; color:var(--emerald)">${fmtMoney(c.AQ)}</td>
               <td>${wBadgeHtml}</td>
               <td style="text-align:center">
-                <button class="btn btn-sm btn-purple" onclick="solveSingleRow('${sheet.id}', ${d.row}, false)" title="Calcular Diárias + Horas automaticamente para zerar o Ajuste">⚡</button>
-                <button class="btn btn-sm" onclick="solveSingleRow('${sheet.id}', ${d.row}, true)" title="Manter as Diárias (F) atuais e ajustar apenas as Horas (Art. 66 / Noturna)">🎯</button>
-                <button class="btn btn-sm" onclick="openDriverModal('${sheet.id}', ${d.row})" title="Abrir Raio-X completo e Calculadora de Dias Proporcionais">🔍</button>
+                <div class="row-actions-group">
+                  <button class="btn-row-action solve" onclick="solveSingleRow('${sheet.id}', ${d.row}, false)" title="Auto-zerar Diárias e Horas">⚡</button>
+                  <button class="btn-row-action lock" onclick="solveSingleRow('${sheet.id}', ${d.row}, true)" title="Manter Diárias (F) e ajustar apenas Horas">🎯</button>
+                  <button class="btn-row-action view" onclick="openDriverModal('${sheet.id}', ${d.row})" title="Raio-X completo e cálculo proporcional (/30)">🔍</button>
+                </div>
               </td>
             </tr>
           `;
@@ -2254,8 +2477,10 @@
               <td id="cell_${sheet.id}_${d.row}_AP">${fmtMoney(c.AP)}</td>
               <td id="cell_${sheet.id}_${d.row}_AQ" style="font-weight:700; color:var(--emerald)">${fmtMoney(c.AQ)}</td>
               <td style="text-align:center">
-                <button class="btn btn-sm btn-purple" onclick="solveSingleRow('${sheet.id}', ${d.row}, false)">⚡</button>
-                <button class="btn btn-sm" onclick="openDriverModal('${sheet.id}', ${d.row})">🔍</button>
+                <div class="row-actions-group">
+                  <button class="btn-row-action solve" onclick="solveSingleRow('${sheet.id}', ${d.row}, false)" title="Auto-zerar">⚡</button>
+                  <button class="btn-row-action view" onclick="openDriverModal('${sheet.id}', ${d.row})" title="Raio-X">🔍</button>
+                </div>
               </td>
             </tr>
           `;
