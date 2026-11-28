@@ -865,6 +865,123 @@
       color: var(--emerald);
       font-weight: 800;
     }
+
+    /* BARRA DE CALENDARIO E DSR */
+    .calendar-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .calendar-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .calendar-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .calendar-bar-info strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+    .calendar-bar-info span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .calendar-bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .calendar-input-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+    .calendar-input-field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .calendar-input-field input {
+      width: 48px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .calendar-input-field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .calendar-preset-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .calendar-preset-select:focus {
+      border-color: var(--primary);
+    }
+    .calendar-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cal-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cal-badge-dsr {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+    .cal-badge-days {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
   </style>
 </head>
 <body>
@@ -986,6 +1103,51 @@
     </div>
   </section>
 
+  <!-- BARRA DE CONFIGURAÇÃO DE DIAS ÚTEIS E FERIADOS (CÁLCULO DSR) -->
+  <section class="calendar-bar">
+    <div class="calendar-bar-info">
+      <div class="calendar-icon-box">📅</div>
+      <div>
+        <strong>Calendário do Mês & Feriados (Cálculo DSR)</strong>
+        <span>Ajuste os dias úteis e feriados — o DSR e as horas recalculam sozinhos em todas as abas!</span>
+      </div>
+    </div>
+
+    <div class="calendar-bar-controls">
+      <div class="calendar-input-field" title="Quantidade de dias úteis no mês de cálculo (célula D31 da aba 'Base Calculos')">
+        <label for="inputDiasUteis">Dias Úteis ($D$31):</label>
+        <input type="number" id="inputDiasUteis" min="1" max="31" step="1" value="25" onchange="onCalendarInputChange()" oninput="onCalendarInputDebounced()" />
+      </div>
+
+      <div class="calendar-input-field" title="Quantidade de domingos e feriados no mês de cálculo (célula C31 da aba 'Base Calculos')">
+        <label for="inputDomFeriados">Dom / Feriados ($C$31):</label>
+        <input type="number" id="inputDomFeriados" min="0" max="15" step="1" value="5" onchange="onCalendarInputChange()" oninput="onCalendarInputDebounced()" />
+      </div>
+
+      <select id="selectCalendarPreset" class="calendar-preset-select" onchange="applyCalendarPreset(this.value)" title="Atalhos rápidos para meses de 30, 31 ou 28 dias com ou sem feriados">
+        <option value="">⚡ Atalhos Rápidos do Mês...</option>
+        <option value="25-5">Padrão 30 dias (25 úteis / 5 domingos)</option>
+        <option value="24-6">Mês 30d c/ 1 Feriado (24 úteis / 6 dom/fer)</option>
+        <option value="23-7">Mês 30d c/ 2 Feriados (23 úteis / 7 dom/fer)</option>
+        <option value="26-5">Mês 31 dias normal (26 úteis / 5 domingos)</option>
+        <option value="25-6">Mês 31d c/ 1 Feriado (25 úteis / 6 dom/fer)</option>
+        <option value="24-7">Mês 31d c/ 2 Feriados (24 úteis / 7 dom/fer)</option>
+        <option value="24-4">Fevereiro 28 dias normal (24 úteis / 4 domingos)</option>
+        <option value="23-5">Fevereiro c/ Carnaval/Feriado (23 úteis / 5 dom/fer)</option>
+        <option value="custom" disabled>⚙️ Personalizado</option>
+      </select>
+
+      <div class="calendar-badge-group">
+        <span class="cal-badge cal-badge-dsr" id="badgeDsrFactor" title="Fração oficial do DSR: Domingos e Feriados ÷ Dias Úteis">
+          📊 Fator DSR: 20,00% (5 ÷ 25)
+        </span>
+        <span class="cal-badge cal-badge-days" id="badgeMonthDays" title="Total de dias do mês considerado nos cálculos">
+          🗓️ Total: 30 dias
+        </span>
+      </div>
+    </div>
+  </section>
+
   <!-- KPI STRIP -->
   <section class="kpi-strip">
     <div class="kpi-card">
@@ -1095,7 +1257,10 @@
         <div class="stat-row"><span>Piso Salarial Motorista Truck ($B$23)</span><span>R$ 2.867,00</span></div>
         <div class="stat-row"><span>Divisor de Horas Mensais ($B$27)</span><span>220 horas</span></div>
         <div class="stat-row"><span>Valor da Diária (Almoço + Janta + Pernoite $I$35)</span><span>R$ 80,85 / dia</span></div>
-        <div class="stat-row"><span>Fração de DSR ($C$31 / $D$31)</span><span>5 dom/fer ÷ 25 dias úteis (20%)</span></div>
+        <div class="stat-row"><span>Fração de DSR ($C$31 / $D$31)</span><span id="statRowDsr" style="color:var(--purple); font-weight:700">5 dom/fer ÷ 25 dias úteis (20,00%)</span></div>
+        <div style="margin-top:12px; padding:10px; background:var(--bg-input); border-radius:8px; border:1px solid var(--border); font-size:11.5px; color:var(--text-muted); line-height:1.4">
+          💡 <b>Dica de Feriados:</b> Você pode alterar os <b>Dias Úteis</b> e <b>Dom / Feriados</b> diretamente na barra do topo ou pelos atalhos rápidos do mês! Todas as 6 abas e o arquivo Excel exportado são sincronizados automaticamente.
+        </div>
       </div>
 
       <div class="summary-card">
@@ -1151,7 +1316,20 @@
       </div>
 
       <div class="guide-card-full">
-        <h3>3️⃣ Para que servem os botões ⚡, 🎯 e 🔍 no final de cada linha?</h3>
+        <h3>3️⃣ Como Configurar Feriados e Dias Úteis no DSR (Quando o mês tiver feriado)</h3>
+        <ul class="guide-list">
+          <li><b>Quando usar:</b> Sempre que o mês tiver algum <b>feriado nacional ou municipal</b> que caia entre segunda e sábado, ou quando o mês tiver 31 dias ou 28 dias (fevereiro).</li>
+          <li><b>Como alterar:</b> Bem no topo da tela, na barra <b>"Calendário do Mês & Feriados"</b>, você tem duas opções muito fáceis:
+            <br>• <b>Opção 1 (Atalho com 1 clique):</b> Abra a caixinha <i>"⚡ Atalhos Rápidos do Mês"</i> e clique na opção do seu mês (ex: <i>"Mês 30d c/ 1 Feriado (24 úteis / 6 dom/fer)"</i>).
+            <br>• <b>Opção 2 (Manual):</b> Digite diretamente nos campos <b>Dias Úteis</b> e <b>Dom / Feriados</b> os números desejados.
+          </li>
+          <li><b>O que o sistema faz sozinho:</b> Assim que você altera, o sistema atualiza a fração exata de DSR (ex: 5/25 = 20% vira 6/24 = 25%), recalcula o reflexo de DSR (Coluna T) de todos os motoristas e já refaz o equilíbrio de horas para que o <b>Ajuste permaneça cravado em R$ 0,00</b>!</li>
+          <li><b>E quando exportar para o Excel?</b> As células <code>D31</code> (Dias Úteis) e <code>C31</code> (Dom/Feriados) da aba <b>Base Calculos</b> são preenchidas com os seus números novos. Ao abrir no Excel, tudo bate 100% com o oficial!</li>
+        </ul>
+      </div>
+
+      <div class="guide-card-full">
+        <h3>4️⃣ Para que servem os botões ⚡, 🎯 e 🔍 no final de cada linha?</h3>
         <ul class="guide-list">
           <li><b>Botão Roxo <code>⚡</code> (Calcular Tudo Automático):</b> O robô escolhe a quantidade ideal de <b>Diárias (F)</b> (até o limite de 26 dias) e completa os centavos exatos usando <b>Art. 66 (I ou K)</b>, <b>Adicional Noturno (M)</b> e, quando necessário em salários altos, <b>Horas Extras 50% (O) e 100% (S)</b>.</li>
           <li><b>Botão <code>🎯</code> (Travar Diárias e Ajustar Só Horas):</b> Imagine que você <b>não quer</b> que o robô mude as Diárias de um motorista (ex.: você mesma digitou manualmente <code>12</code> diárias na coluna F). Basta digitar <code>12</code> em <b>Dias Diária (F)</b> e clicar no botão <b><code>🎯</code></b>! Ele vai respeitar as suas 12 diárias e ajustar <b>somente as horas</b> para zerar a diferença!</li>
@@ -1160,7 +1338,7 @@
       </div>
 
       <div class="guide-card-full">
-        <h3>4️⃣ Como Salvar e Baixar sua Planilha Pronta para o Excel (.xlsx)</h3>
+        <h3>5️⃣ Como Salvar e Baixar sua Planilha Pronta para o Excel (.xlsx)</h3>
         <ul class="guide-list">
           <li><b>Salvamento Automático:</b> Tudo o que você digita fica salvo automaticamente no seu navegador. Se fechar a página sem querer e abrir de novo, seus números continuam lá!</li>
           <li><b>Baixar para o Excel (Botão Verde <code>📥 Baixar Excel Pronto (.xlsx)</code>):</b> Quando terminar de preencher, clique em <b>📥 Baixar Excel Pronto (.xlsx)</b> no topo da tela. O sistema gera o arquivo Excel oficial da KRM com todas as 8 abas, mantendo todas as cores, bordas, cabeçalhos e fórmulas originais prontinho para você mandar ou imprimir!</li>
@@ -1204,6 +1382,129 @@
       autoSolve: true,
       rawXlsxBytes: null
     };
+
+    // =========================================================================
+    // GERENCIAMENTO DE CALENDÁRIO DO MÊS, DIAS ÚTEIS E DSR (NATANI)
+    // =========================================================================
+    function saveCalendarParams() {
+      try {
+        localStorage.setItem('krm_fopag_params_v1', JSON.stringify({
+          diasUteis: KRM_PARAMS.diasUteis,
+          domFeriados: KRM_PARAMS.domFeriados
+        }));
+      } catch (e) {}
+    }
+
+    function loadSavedParams() {
+      try {
+        const saved = localStorage.getItem('krm_fopag_params_v1');
+        if (saved) {
+          const p = JSON.parse(saved);
+          if (p.diasUteis && p.domFeriados !== undefined) {
+            const u = parseInt(p.diasUteis, 10);
+            const d = parseInt(p.domFeriados, 10);
+            if (!isNaN(u) && u > 0 && !isNaN(d) && d >= 0) {
+              KRM_PARAMS.diasUteis = u;
+              KRM_PARAMS.domFeriados = d;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function updateCalendarControlsUI() {
+      const u = KRM_PARAMS.diasUteis;
+      const d = KRM_PARAMS.domFeriados;
+      const total = u + d;
+      const ratio = u > 0 ? (d / u) * 100 : 0;
+      const ratioStr = ratio.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+
+      const inputU = document.getElementById('inputDiasUteis');
+      const inputD = document.getElementById('inputDomFeriados');
+      const badgeDsr = document.getElementById('badgeDsrFactor');
+      const badgeDays = document.getElementById('badgeMonthDays');
+      const selectPreset = document.getElementById('selectCalendarPreset');
+      const statRowDsr = document.getElementById('statRowDsr');
+
+      if (inputU && document.activeElement !== inputU) inputU.value = u;
+      if (inputD && document.activeElement !== inputD) inputD.value = d;
+      if (badgeDsr) badgeDsr.textContent = `📊 Fator DSR: ${ratioStr} (${d} ÷ ${u})`;
+      if (badgeDays) badgeDays.textContent = `🗓️ Total: ${total} dias`;
+      if (statRowDsr) statRowDsr.textContent = `${d} dom/fer ÷ ${u} dias úteis (${ratioStr})`;
+
+      if (selectPreset) {
+        const key = `${u}-${d}`;
+        const hasOption = Array.from(selectPreset.options).some(opt => opt.value === key);
+        selectPreset.value = hasOption ? key : 'custom';
+      }
+    }
+
+    function applyCalendarPreset(presetVal) {
+      if (!presetVal || presetVal === 'custom') return;
+      const parts = presetVal.split('-');
+      const u = parseInt(parts[0], 10);
+      const d = parseInt(parts[1], 10);
+      if (isNaN(u) || isNaN(d)) return;
+
+      KRM_PARAMS.diasUteis = u;
+      KRM_PARAMS.domFeriados = d;
+      saveCalendarParams();
+      updateCalendarControlsUI();
+      applyCalendarChangeToData();
+    }
+
+    let calDebounceTimer = null;
+    function onCalendarInputDebounced() {
+      clearTimeout(calDebounceTimer);
+      calDebounceTimer = setTimeout(() => {
+        onCalendarInputChange();
+      }, 350);
+    }
+
+    function onCalendarInputChange() {
+      const inputU = document.getElementById('inputDiasUteis');
+      const inputD = document.getElementById('inputDomFeriados');
+      if (!inputU || !inputD) return;
+
+      const u = parseInt(inputU.value, 10);
+      const d = parseInt(inputD.value, 10);
+      if (isNaN(u) || u <= 0 || isNaN(d) || d < 0) return;
+
+      if (KRM_PARAMS.diasUteis === u && KRM_PARAMS.domFeriados === d) return;
+
+      KRM_PARAMS.diasUteis = u;
+      KRM_PARAMS.domFeriados = d;
+      saveCalendarParams();
+      updateCalendarControlsUI();
+      applyCalendarChangeToData();
+    }
+
+    function applyCalendarChangeToData() {
+      recalcAllRows();
+
+      if (APP_STATE.autoSolve && APP_STATE.sheets && APP_STATE.sheets.length > 0) {
+        for (const s of APP_STATE.sheets) {
+          for (const drv of s.drivers) {
+            solveDriverRow(drv, s.type, false);
+          }
+        }
+      }
+
+      saveState();
+      renderTabs();
+      if (APP_STATE.activeTab === 'summary') renderSummaryView();
+      else if (APP_STATE.activeTab === 'params') {
+        // atualiza indicador na visualização de parâmetros
+        updateCalendarControlsUI();
+      } else {
+        renderTable();
+      }
+
+      const u = KRM_PARAMS.diasUteis;
+      const d = KRM_PARAMS.domFeriados;
+      const ratio = u > 0 ? (d / u) * 100 : 0;
+      showToast(`📅 DSR atualizado: ${u} dias úteis e ${d} dom/feriados (${ratio.toFixed(2)}%). Horas recalculadas!`);
+    }
 
     // =========================================================================
     // 2. CRIPTOGRAFIA RC4-DROP512 (IDÊNTICA AO POWERSHELL PARA COFRE LGPD)
@@ -1269,6 +1570,8 @@
         }
 
         localStorage.setItem('krm_fopag_pass', pass);
+        loadSavedParams();
+        updateCalendarControlsUI();
         const savedData = localStorage.getItem('krm_fopag_state_v1');
         if (savedData) {
           try {
@@ -1546,8 +1849,9 @@
       // Estimativa de horas extras inteiras para O (HE 50%) e S (HE 100%)
       // Deixamos cerca de R$ 200 a R$ 450 para K (Art. 66) e M (Noturna) fazerem o ajuste fino
       const targetTaxableNet = Math.max(0, excessAfterDiarias - 280);
-      // Cada unidade de (1.5 * O + 2.0 * S) gera * 1.2 (com DSR) * ~0.86 (líquido INSS) * valorHora
-      const unitNet = valorHora * 1.2 * 0.87;
+      // Cada unidade de (1.5 * O + 2.0 * S) gera * (1 + dom/uteis) (com DSR) * ~0.87 (líquido INSS) * valorHora
+      const dsrMultiplier = 1 + (KRM_PARAMS.domFeriados / KRM_PARAMS.diasUteis);
+      const unitNet = valorHora * dsrMultiplier * 0.87;
       let O = Math.min(20, Math.max(4, Math.round((targetTaxableNet * 0.55) / (unitNet * 1.5))));
       let S = Math.min(14, Math.max(2, Math.round((targetTaxableNet * 0.45) / (unitNet * 2.0))));
 
@@ -2113,6 +2417,10 @@
     function resetToOriginal() {
       if (!confirm('Deseja restaurar todos os valores originais da planilha KRM e descartar as edições feitas no navegador?')) return;
       localStorage.removeItem('krm_fopag_state_v1');
+      localStorage.removeItem('krm_fopag_params_v1');
+      KRM_PARAMS.diasUteis = 25;
+      KRM_PARAMS.domFeriados = 5;
+      updateCalendarControlsUI();
       const pass = localStorage.getItem('krm_fopag_pass') || 'krm2026';
       unlockVault(pass);
       showToast('🔄 Planilha restaurada aos valores originais!');
@@ -2177,7 +2485,7 @@
             <div class="stat-row"><span>Adic. Noturno 20% (${d.M}h) (L)</span><span>R$ ${fmtMoney(c.L)}</span></div>
             <div class="stat-row"><span>Horas Extras 50% (${d.O}h) (N)</span><span>R$ ${fmtMoney(c.N)}</span></div>
             <div class="stat-row"><span>Horas Extras 100% (${d.S}h) (R)</span><span>R$ ${fmtMoney(c.R)}</span></div>
-            <div class="stat-row"><span>Reflexo DSR (T)</span><span>R$ ${fmtMoney(c.T)}</span></div>
+            <div class="stat-row"><span>Reflexo DSR (T) <small style="color:var(--text-muted); font-size:11px">(${KRM_PARAMS.domFeriados} dom/fer ÷ ${KRM_PARAMS.diasUteis} úteis)</small></span><span>R$ ${fmtMoney(c.T)}</span></div>
             <div class="stat-row" style="font-weight:800; color:var(--text-main)"><span>SALÁRIO BRUTO (U)</span><span>R$ ${fmtMoney(c.U)}</span></div>
           </div>
 
@@ -2573,6 +2881,35 @@
       return new XMLSerializer().serializeToString(xmlDoc);
     }
 
+    // Atualiza as células D31 (Dias Úteis) e C31 (Dom/Feriados) da aba 'Base Calculos'
+    function patchBaseCalculosXml(xmlStr) {
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(xmlStr, 'application/xml');
+      const ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+
+      function updateCell(ref, val) {
+        const cells = xmlDoc.getElementsByTagName('c');
+        for (let i = 0; i < cells.length; i++) {
+          if (cells[i].getAttribute('r') === ref) {
+            let vEl = cells[i].getElementsByTagName('v')[0];
+            if (!vEl) {
+              vEl = xmlDoc.createElementNS(ns, 'v');
+              cells[i].appendChild(vEl);
+            }
+            vEl.textContent = String(val);
+            return;
+          }
+        }
+      }
+
+      const totalDias = KRM_PARAMS.diasUteis + KRM_PARAMS.domFeriados;
+      updateCell('B31', totalDias);
+      updateCell('C31', KRM_PARAMS.domFeriados);
+      updateCell('D31', KRM_PARAMS.diasUteis);
+
+      return new XMLSerializer().serializeToString(xmlDoc);
+    }
+
     async function exportReadyXlsx() {
       if (!APP_STATE.rawXlsxBytes) {
         alert('O template Excel não está carregado em memória. Por favor, selecione a planilha .xlsx primeiro.');
@@ -2592,6 +2929,19 @@
               : entry.rawCompData;
             const xmlStr = dec.decode(plainBytes);
             const updatedXml = patchWorksheetXml(xmlStr, matchedSheet);
+            const newPlainBytes = enc.encode(updatedXml);
+            entry.crc = crc32(newPlainBytes);
+            entry.uncompSize = newPlainBytes.length;
+            entry.rawCompData = entry.method === 8
+              ? await compressRawDeflate(newPlainBytes)
+              : newPlainBytes;
+          } else if (entry.name === 'xl/worksheets/sheet2.xml') {
+            // Sincroniza parâmetros de DSR oficiais da aba 'Base Calculos'
+            const plainBytes = entry.method === 8
+              ? await decompressRawDeflate(entry.rawCompData)
+              : entry.rawCompData;
+            const xmlStr = dec.decode(plainBytes);
+            const updatedXml = patchBaseCalculosXml(xmlStr);
             const newPlainBytes = enc.encode(updatedXml);
             entry.crc = crc32(newPlainBytes);
             entry.uncompSize = newPlainBytes.length;
@@ -2659,6 +3009,34 @@
             let txt = '';
             for (let j = 0; j < tList.length; j++) txt += tList[j].textContent || '';
             sharedStrings.push(txt);
+          }
+        }
+
+        // 1.5 Lê Base Calculos (sheet2.xml) se presente para carregar feriados e dias úteis configurados
+        const s2Entry = entries.find(e => e.name === 'xl/worksheets/sheet2.xml');
+        if (s2Entry) {
+          try {
+            const s2Plain = s2Entry.method === 8 ? await decompressRawDeflate(s2Entry.rawCompData) : s2Entry.rawCompData;
+            const s2Doc = new DOMParser().parseFromString(dec.decode(s2Plain), 'application/xml');
+            const cList = s2Doc.getElementsByTagName('c');
+            for (let i = 0; i < cList.length; i++) {
+              const ref = cList[i].getAttribute('r');
+              const vEl = cList[i].getElementsByTagName('v')[0];
+              if (vEl && vEl.textContent) {
+                if (ref === 'C31') {
+                  const domVal = parseInt(vEl.textContent, 10);
+                  if (!isNaN(domVal) && domVal >= 0) KRM_PARAMS.domFeriados = domVal;
+                }
+                if (ref === 'D31') {
+                  const uteisVal = parseInt(vEl.textContent, 10);
+                  if (!isNaN(uteisVal) && uteisVal > 0) KRM_PARAMS.diasUteis = uteisVal;
+                }
+              }
+            }
+            saveCalendarParams();
+            updateCalendarControlsUI();
+          } catch (e) {
+            console.warn('Não foi possível ler Base Calculos do arquivo carregado:', e);
           }
         }
 
@@ -2800,6 +3178,10 @@
           }, 15);
         });
       }
+
+      // Inicializa calendário e parâmetros de DSR
+      loadSavedParams();
+      updateCalendarControlsUI();
 
       // Se estiver rodando localmente no computador ou já tiver senha salva, desbloqueia automático!
       const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname) || location.protocol === 'file:';
