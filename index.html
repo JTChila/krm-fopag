@@ -1621,11 +1621,16 @@
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
-        <span style="font-size:11.5px; color:var(--text-muted);">Feito com carinho para você ❤️</span>
-        <button class="btn btn-primary" onclick="closeWhatsNewModal()" style="padding:8px 18px; font-weight:700;">
-          Entendido, vamos fechar a folha! 🚀
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid var(--border); flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-sm" onclick="closeWhatsNewModal(true)" style="color:var(--text-muted); background:var(--bg-card);" title="Nunca mais abrir este aviso automaticamente">
+          ✕ Não quero mais ver este aviso
         </button>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:11.5px; color:var(--text-muted);">Com carinho, Juliano ❤️</span>
+          <button class="btn btn-primary" onclick="closeWhatsNewModal(false)" style="padding:8px 18px; font-weight:700;">
+            Continuar para a Planilha 🚀
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2853,17 +2858,21 @@
       if (m) m.classList.add('open');
     }
 
-    function closeWhatsNewModal() {
+    function closeWhatsNewModal(dontShowAgain) {
       const m = document.getElementById('whatsNewModal');
       if (m) m.classList.remove('open');
-      try {
-        localStorage.setItem('krm_whatsnew_v2_seen', '1');
-      } catch (e) {}
+      if (dontShowAgain === true) {
+        try {
+          localStorage.setItem('krm_whatsnew_v2_dismissed', '1');
+          showToast('✓ Preferência salva: este aviso não abrirá mais sozinho.');
+        } catch (e) {}
+      }
     }
 
     function checkWhatsNewModal() {
       try {
-        if (!localStorage.getItem('krm_whatsnew_v2_seen')) {
+        const isDismissed = localStorage.getItem('krm_whatsnew_v2_dismissed') === '1';
+        if (!isDismissed) {
           setTimeout(() => {
             openWhatsNewModal();
           }, 450);
